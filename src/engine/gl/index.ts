@@ -3,7 +3,7 @@ import { Renderer, Camera, Transform, Plane, Program, Mesh, Texture, Vec2, Trian
 import { gsap } from 'gsap';
 import { vertex, imageFragment, proceduralFragment } from './shaders';
 import { scrollState } from '../scroll';
-import { prefersReducedMotion } from '../env';
+import { prefersReducedMotion, isTouch } from '../env';
 
 type Item = {
   el: HTMLElement;
@@ -39,7 +39,8 @@ export function glSupported() {
 
 export function initGL() {
   if (renderer || !glSupported()) return;
-  renderer = new Renderer({ dpr: Math.min(devicePixelRatio, 2), alpha: true, antialias: false, premultipliedAlpha: true });
+  const maxDpr = isTouch() ? 1.5 : 2;
+  renderer = new Renderer({ dpr: Math.min(devicePixelRatio, maxDpr), alpha: true, antialias: false, premultipliedAlpha: true });
   const gl = renderer.gl;
   gl.canvas.classList.add('gl-canvas');
   gl.canvas.setAttribute('aria-hidden', 'true');
@@ -93,7 +94,7 @@ function resize() {
   camera.orthographic({ left: -vw / 2, right: vw / 2, top: vh / 2, bottom: -vh / 2, near: -10, far: 10 });
 }
 
-function loadTexture(img: HTMLImageElement, program: Program) {
+function loadTexture(img: HTMLImageElement, program: Program, el: HTMLElement) {
   const src = img.currentSrc || img.src;
   if (!src) return;
   const gl = renderer!.gl;
@@ -103,11 +104,18 @@ function loadTexture(img: HTMLImageElement, program: Program) {
     const im = t.image as HTMLImageElement;
     if (im && im.naturalWidth) {
       program.uniforms.uImage.value.set(im.naturalWidth, im.naturalHeight);
+      program.uniforms.uReady.value = 1;
+      el.classList.add('is-gl-ready');
     }
   };
   if (tex) return apply(tex);
   const newTex = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
   textures.set(src, newTex);
+  if (img.complete && img.naturalWidth > 0) {
+    newTex.image = img;
+    apply(newTex);
+    return;
+  }
   const im = new Image();
   im.crossOrigin = 'anonymous';
   im.decoding = 'async';
@@ -117,8 +125,9 @@ function loadTexture(img: HTMLImageElement, program: Program) {
 
 function add(el: HTMLElement) {
   if (!renderer) return;
-  const gl = renderer.gl;
   const procedural = el.dataset.gl === 'procedural';
+  if (!procedural && isTouch()) return;
+  const gl = renderer.gl;
   const uniforms: Record<string, { value: unknown }> = {
     uPlane: { value: new Vec2(1, 1) },
     uTime: { value: 0 },
@@ -132,15 +141,15 @@ function add(el: HTMLElement) {
     Object.assign(uniforms, { uC1: { value: c1 }, uC2: { value: c2 }, uC3: { value: c3 }, uSeed: { value: parseFloat(el.dataset.seed || '1') } });
   } else {
     const blank = new Texture(gl, { image: new Uint8Array([0, 0, 0, 0]), width: 1, height: 1 });
-    Object.assign(uniforms, { tMap: { value: blank }, uImage: { value: new Vec2(1, 1) } });
+    Object.assign(uniforms, { tMap: { value: blank }, uImage: { value: new Vec2(1, 1) }, uReady: { value: 0 } });
   }
   const program = new Program(gl, { vertex, fragment: procedural ? proceduralFragment : imageFragment, uniforms, transparent: true });
   const mesh = new Mesh(gl, { geometry, program });
   mesh.setParent(scene);
   const img = el.querySelector('img');
   if (img && !procedural) {
-    if (img.complete && img.naturalWidth) loadTexture(img, program);
-    else img.addEventListener('load', () => loadTexture(img, program), { once: true });
+    if (img.complete && img.naturalWidth) loadTexture(img, program, el);
+    else img.addEventListener('load', () => loadTexture(img, program, el), { once: true });
   }
   const hover = { v: 0 };
   const enter = () => gsap.to(hover, { v: 1, duration: 0.75, ease: 'expo.out' });

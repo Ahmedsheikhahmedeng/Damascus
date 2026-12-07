@@ -48,6 +48,7 @@ export const imageFragment = /* glsl */ `
 ${common}
 uniform sampler2D tMap;
 uniform vec2 uImage;
+uniform float uReady;
 vec2 cover(vec2 uv) {
   vec2 r = vec2(min((uPlane.x / uPlane.y) / (uImage.x / uImage.y), 1.0), min((uPlane.y / uPlane.x) / (uImage.y / uImage.x), 1.0));
   return uv * r + (1.0 - r) * 0.5;
@@ -65,7 +66,7 @@ void main() {
   float sun = smoothstep(0.45, 0.0, distance(vUv, uMouse)) * uHover;
   col += vec3(0.06, 0.055, 0.04) * sun;
   col += (hash(vUv * uPlane + fract(uTime * 0.5)) - 0.5) * 0.012;
-  gl_FragColor = vec4(col, 1.0) * revealMask(vUv);
+  gl_FragColor = vec4(col, 1.0) * revealMask(vUv) * uReady;
 }`;
 
 export const proceduralFragment = /* glsl */ `

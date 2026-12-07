@@ -214,7 +214,7 @@ html.lenis, html.lenis body {
   position: relative;
   z-index: var(--z-content);
 }
-.gl-on [data-gl] img,
+.gl-on [data-gl].is-gl-ready img,
 .gl-on [data-gl] .gl-fallback {
   opacity: 0;
 }
@@ -565,6 +565,9 @@ html.frame-away .site-header {
 .mobile-drawer {
   position: fixed;
   inset: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: calc(var(--z-header) + 5);
   display: grid;
   grid-template-rows: auto 1fr auto;
