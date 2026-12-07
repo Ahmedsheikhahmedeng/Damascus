@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CourtyardPlan } from '@/components/CourtyardPlan';
-import { bundles, localePrefix, type Locale } from '@/data/locales';
+import { bundles, localePrefix, withBase, type Locale } from '@/data/locales';
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = bundles[locale];
@@ -47,7 +47,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             >
               <figure className="hero__figure" data-gl data-gl-instant>
                 <Image
-                  src="/images/emeviler-revak.jpg"
+                  src={withBase('/images/emeviler-revak.jpg')}
                   alt={t.hero.mediaAlt}
                   width={1264}
                   height={848}
@@ -127,11 +127,11 @@ export function HomeView({ locale }: { locale: Locale }) {
               <Link
                 href={`${prefix}/yapi/${ch.slug}/`}
                 className="index__link"
-                data-preview={ch.cover.src}
+                data-preview={withBase(ch.cover.src)}
               >
                 <span className="index__thumb-mobile">
                   <Image
-                    src={ch.cover.src}
+                    src={withBase(ch.cover.src)}
                     alt=""
                     width={ch.cover.width}
                     height={ch.cover.height}
@@ -172,7 +172,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             >
               <figure className="craft-band__figure" data-gl>
                 <Image
-                  src="/images/mermer-doseme.jpg"
+                  src={withBase('/images/mermer-doseme.jpg')}
                   alt={t.craft.mediaAlt}
                   width={1264}
                   height={848}

@@ -22,7 +22,10 @@ export function Engine({ setup }: { setup?: () => void }) {
       e.preventDefault();
       if (mode.current !== 'idle') return;
       mode.current = 'push';
-      const href = url.pathname + url.search + url.hash;
+      const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+      const routePath =
+        base && url.pathname.startsWith(base) ? url.pathname.slice(base.length) || '/' : url.pathname;
+      const href = routePath + url.search + url.hash;
       router.prefetch(href);
       await leave();
       cleanup();

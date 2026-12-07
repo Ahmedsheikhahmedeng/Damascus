@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Motion } from '@/components/Motion';
-import { site } from '@/data/locales';
+import { BASE_PATH, SITE_URL, site } from '@/data/locales';
 import { display, text, mono, arabic } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(SITE_URL.endsWith('/') ? SITE_URL : `${SITE_URL}/`),
   title: { default: `${site.name} | ${site.subtitle}`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-const flags = `document.documentElement.classList.add('js','is-loaded');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');var p=location.pathname;if(p==='/ar'||p.indexOf('/ar/')===0){document.documentElement.lang='ar';document.documentElement.dir='rtl';}else if(p==='/en'||p.indexOf('/en/')===0){document.documentElement.lang='en';document.documentElement.dir='ltr';}`;
+const flags = `document.documentElement.classList.add('js','is-loaded');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');var b=${JSON.stringify(BASE_PATH)};var p=location.pathname;if(b&&p.indexOf(b)===0)p=p.slice(b.length)||'/';if(p==='/ar'||p.indexOf('/ar/')===0){document.documentElement.lang='ar';document.documentElement.dir='rtl';}else if(p==='/en'||p.indexOf('/en/')===0){document.documentElement.lang='en';document.documentElement.dir='ltr';}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',

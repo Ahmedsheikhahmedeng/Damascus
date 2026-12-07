@@ -1,3 +1,11 @@
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sam-monografi.tr';
+
+export function withBase(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return `${BASE_PATH}${clean}`;
+}
+
 export type Locale = 'tr' | 'en' | 'ar';
 
 export const LOCALES: readonly Locale[] = ['tr', 'en', 'ar'] as const;
@@ -167,7 +175,7 @@ const tr: LocaleBundle = {
   description:
     'Şam’ın ablak taş işçiliğini, bahra havuzlu iç avlularını, eyvan gölgelerini ve sedef zanaatını inceleyen mimari monografi.',
   email: 'iletisim@sam-monografi.tr',
-  url: 'https://sam-monografi.tr',
+  url: SITE_URL,
   coordinates: '33°30′39″K 36°18′24″D',
   altitude: '692 m',
   altitudeLabel: 'RAKIM 692 m',
@@ -552,7 +560,7 @@ const en: LocaleBundle = {
   description:
     'An architectural monograph examining Damascus ablaq masonry, octagonal bahra water courts, northern eyvan vaults, and mother-of-pearl inlay.',
   email: 'iletisim@sam-monografi.tr',
-  url: 'https://sam-monografi.tr/en/',
+  url: `${SITE_URL}/en/`,
   coordinates: '33°30′39″N 36°18′24″E',
   altitude: '692 m',
   altitudeLabel: 'ALT 692 m',
@@ -937,7 +945,7 @@ const ar: LocaleBundle = {
   description:
     'دراسة معمارية توثق فن الأبلق الدمشقي في البازلت والحجر الجيري، والبحرة المثمنة، والإيوان الشمالي، وحرفة تطعيم الصدف.',
   email: 'iletisim@sam-monografi.tr',
-  url: 'https://sam-monografi.tr/ar/',
+  url: `${SITE_URL}/ar/`,
   coordinates: '33°30′39″ شمالاً 36°18′24″ شرقاً',
   altitude: '692 م',
   altitudeLabel: 'الارتفاع 692 م',

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { chapters, LOCALES, localePrefix, site } from '@/data/locales';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: string[] = [];
   for (const loc of LOCALES) {

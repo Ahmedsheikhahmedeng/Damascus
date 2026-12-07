@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { bundles, localePrefix, type Locale } from '@/data/locales';
+import { bundles, localePrefix, withBase, type Locale } from '@/data/locales';
 
 export function AboutView({ locale }: { locale: Locale }) {
   const t = bundles[locale];
@@ -18,7 +18,7 @@ export function AboutView({ locale }: { locale: Locale }) {
         <div className="about__media">
           <figure className="about__figure" data-gl data-gl-instant>
             <Image
-              src="/images/mashrabiya-kafes.jpg"
+              src={withBase('/images/mashrabiya-kafes.jpg')}
               alt={t.about.imageAlt}
               width={1264}
               height={848}

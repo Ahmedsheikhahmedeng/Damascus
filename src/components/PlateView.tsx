@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { bundles, localePrefix, type Locale } from '@/data/locales';
+import { bundles, localePrefix, withBase, type Locale } from '@/data/locales';
 
 export function PlateView({ locale, slug }: { locale: Locale; slug: string }) {
   const t = bundles[locale];
@@ -48,7 +48,7 @@ export function PlateView({ locale, slug }: { locale: Locale; slug: string }) {
           data-gl-instant
         >
           <Image
-            src={ch.cover.src}
+            src={withBase(ch.cover.src)}
             alt={ch.cover.alt}
             width={ch.cover.width}
             height={ch.cover.height}
@@ -107,7 +107,7 @@ export function PlateView({ locale, slug }: { locale: Locale; slug: string }) {
             data-gl
           >
             <Image
-              src={ch.detailPlate.src}
+              src={withBase(ch.detailPlate.src)}
               alt={ch.detailPlate.alt}
               width={ch.detailPlate.width}
               height={ch.detailPlate.height}
