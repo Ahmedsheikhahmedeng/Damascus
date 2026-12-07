@@ -176,7 +176,6 @@ export function HomeView({ locale }: { locale: Locale }) {
                   alt={t.craft.mediaAlt}
                   width={1264}
                   height={848}
-                  loading="eager"
                   sizes="(max-width: 768px) 92vw, 42vw"
                   className="craft-band__img"
                 />
